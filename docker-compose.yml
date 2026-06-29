@@ -1,0 +1,34 @@
+services:
+  billing-api:
+    build:
+      context: .
+      dockerfile: src/BillingApi/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    ports:
+      - "8081:8080"
+
+  customer-api:
+    build:
+      context: .
+      dockerfile: src/CustomerApi/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Billing__BaseUrl: http://billing-api:8080
+      Security__RequireApiKey: "false"
+      Security__ApiKey: ${CUSTOMER_API_KEY:-local-demo-key}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - billing-api
+
+  web:
+    build:
+      context: .
+      dockerfile: src/AngularClient/Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - customer-api

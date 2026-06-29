@@ -1,0 +1,33 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #152238; background: #f4f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea { font: inherit; }
+.shell { max-width: 920px; margin: 0 auto; padding: 40px 20px 56px; }
+.hero { margin-bottom: 24px; }
+.eyebrow { color: #2666d5; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .76rem; margin: 0 0 8px; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 12px; line-height: 1.06; }
+h2 { margin: 0 0 4px; }
+.hero > p:last-child, .muted { color: #52647e; }
+.card { background: white; border: 1px solid #dce5f2; border-radius: 16px; padding: 24px; margin: 18px 0; box-shadow: 0 10px 30px rgba(24, 54, 91, .06); }
+label { display: block; font-weight: 700; margin: 16px 0 6px; }
+input, textarea { width: 100%; border: 1px solid #b7c5d8; border-radius: 8px; padding: 11px 12px; color: #152238; background: #fff; }
+textarea { resize: vertical; }
+.row { display: flex; gap: 10px; }
+.row input { flex: 1; }
+button { border: 1px solid #aebbd0; border-radius: 8px; padding: 9px 12px; background: #fff; cursor: pointer; font-weight: 650; }
+button:hover:not(:disabled) { border-color: #2666d5; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+button.primary { background: #2666d5; color: white; border-color: #2666d5; white-space: nowrap; }
+.demo-ids { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.demo-ids button { padding: 5px 8px; font-size: .86rem; }
+.result { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; padding: 18px; border-radius: 10px; border-left: 5px solid; }
+.result.allowed { background: #f0fff5; border-color: #168b48; }
+.result.blocked { background: #fff8e9; border-color: #b87800; }
+.label { display: block; font-size: .78rem; color: #596b85; margin-bottom: 3px; }
+.error, .success { display: grid; gap: 4px; margin-top: 16px; padding: 14px; border-radius: 9px; }
+.error { background: #fff1f2; border: 1px solid #fecdd3; color: #8b1b2b; }
+.success { background: #effcf4; border: 1px solid #b6edc8; color: #166534; }
+.error small { color: #6f4050; }
+.flow { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; color: #52647e; padding: 22px 0 0; font-weight: 600; }
+.flow b { color: #2666d5; }
+@media (max-width: 680px) { .row { flex-direction: column; } .result { grid-template-columns: repeat(2, 1fr); } .shell { padding-top: 28px; } }
